@@ -54,3 +54,22 @@ test('on a phone every main control stays on screen', async ({ page }) => {
     expect(b.x + b.width, name).toBeLessThanOrEqual(390);
   }
 });
+
+test('tiles show the project\'s own picture even if it arrives while the stock photo is still loading', async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((r) => { release = r; });
+  await page.route(/\/sample\.webp/, async (r) => { if (r.request().resourceType() === 'image') await held; await r.continue(); });
+  await open(page);
+  await newProject(page);
+  const asked = page.waitForRequest((r) => r.url().includes('/sample.webp') && r.resourceType() === 'image');
+  await page.getByRole('tab', { name: 'Effects' }).first().click();
+  await asked;
+  await page.getByRole('tab', { name: 'Media' }).click();
+  await importMedia(page, 'green.png');
+  await addToTimeline(page, 'green.png');
+  await page.getByRole('tab', { name: 'Effects' }).first().click();
+  await page.getByLabel('Effect type').selectOption('Stylize');
+  await page.waitForTimeout(500);
+  release();
+  await expect.poll(async () => { const [r, g, b] = await mean(page.getByRole('button', { name: 'Negative', exact: true })); return b! > g! + 60 && r! > g! + 20; }).toBe(true);
+});

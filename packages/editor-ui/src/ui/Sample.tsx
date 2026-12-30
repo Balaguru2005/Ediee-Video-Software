@@ -36,8 +36,9 @@ let chain: Promise<unknown> = Promise.resolve();
 function render(kind: SampleRequest['kind'], type: string, time: number, wanted: () => boolean): Promise<ImageBitmap | null> {
   const job = chain.then(async () => {
     if (!wanted()) return null;
-    const pics = sent === source.key ? {} : await pictures();
-    sent = source.key;
+    // The chosen picture can change while this one loads, so remember which one was really sent.
+    const key = source.key, pics = sent === key ? {} : await pictures();
+    sent = key;
     if (!worker) {
       worker = new Worker(new URL('./sample.worker.ts', import.meta.url), { type: 'module' });
       worker.onmessage = (e: MessageEvent<{ id: number; bitmap: ImageBitmap | null }>) => { waiting.get(e.data.id)?.(e.data.bitmap); waiting.delete(e.data.id); };
