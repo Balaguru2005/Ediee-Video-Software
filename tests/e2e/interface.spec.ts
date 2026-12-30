@@ -73,3 +73,17 @@ test('tiles show the project\'s own picture even if it arrives while the stock p
   release();
   await expect.poll(async () => { const [r, g, b] = await mean(page.getByRole('button', { name: 'Negative', exact: true })); return b! > g! + 60 && r! > g! + 20; }).toBe(true);
 });
+
+test('long button names wrap instead of running out of the button', async ({ page }) => {
+  const errors = await open(page);
+  await newProject(page);
+  const spill = (name: RegExp) => page.getByRole('button', { name }).first().evaluate((b) => { const r = document.createRange(); r.selectNodeContents(b); const t = r.getBoundingClientRect(), c = b.getBoundingClientRect(); return Math.max(c.left - t.left, t.right - c.right, c.top - t.top, t.bottom - c.bottom); });
+  for (const width of [1440, 1200]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.getByRole('tab', { name: 'AI tools' }).click();
+    expect(await spill(/^Download Whisper Tamil/), `${width}`).toBeLessThanOrEqual(0);
+    await page.getByRole('tab', { name: 'Effects', exact: true }).first().click();
+    expect(await spill(/^Import LUT/), `${width}`).toBeLessThanOrEqual(0);
+  }
+  expect(errors).toEqual([]);
+});

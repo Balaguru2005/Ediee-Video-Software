@@ -24,7 +24,7 @@ export function AiPanel() {
         <Gate purpose="speech-recognition">
           <Select label="Language" value={lang} options={LANGUAGES} onChange={chooseLang} />
           {!!ready.length && <Select label="Model" value={pick ?? ''} options={ready.map((m) => [m.id, m.name] as const)} onChange={setAsr} />}
-          {special && !installed.includes(special.id) && <div className="my-1.5 grid gap-1.5 rounded-lg bg-bg p-2.5"><p className="text-dim">{ready.length ? 'The other models make many mistakes in Tamil.' : 'Tamil needs its own model.'}</p><Button disabled={busy} className="h-auto min-h-8 py-1 whitespace-normal" onClick={() => A.installModel(special.id)}>Download {special.name} ({size(downloadSize(special))})</Button></div>}
+          {special && !installed.includes(special.id) && <div className="my-1.5 grid gap-1.5 rounded-lg bg-bg p-2.5"><p className="text-dim">{ready.length ? 'The other models make many mistakes in Tamil.' : 'Tamil needs its own model.'}</p><Button disabled={busy} className="h-auto! min-h-8 py-1 whitespace-normal!" onClick={() => A.installModel(special.id)}>Download {special.name} ({size(downloadSize(special))})</Button></div>}
           <Button className="mt-1 w-full" disabled={!n || busy || !pick} onClick={() => A.autoSubtitles(pick!, lang)}>Create subtitles from clip</Button>
         </Gate>
       </Section>
@@ -57,7 +57,7 @@ function Gate({ purpose, children }: { purpose: ModelPurpose; children: ReactNod
   const { installed, ready } = A.useModels(), busy = useEditor((s) => s.tasks.length > 0), all = MODELS.filter((m) => m.purpose === purpose);
   if (!ready) return null;
   if (all.some((m) => installed.includes(m.id))) return children;
-  return <div className="grid grid-cols-[minmax(0,1fr)] gap-1.5"><p className="text-dim">Needs a model, downloaded once and kept on this device.</p>{all.map((m) => <Button key={m.id} disabled={busy} title={m.description} className="h-auto min-h-8 py-1 whitespace-normal" onClick={() => A.installModel(m.id)}>Download {m.name}{m.language ? ', for Thanglish' : ''} ({size(downloadSize(m))})</Button>)}</div>;
+  return <div className="grid grid-cols-[minmax(0,1fr)] gap-1.5"><p className="text-dim">Needs a model, downloaded once and kept on this device.</p>{all.map((m) => <Button key={m.id} disabled={busy} title={m.description} className="h-auto! min-h-8 py-1 whitespace-normal!" onClick={() => A.installModel(m.id)}>Download {m.name}{m.language ? ', for Thanglish' : ''} ({size(downloadSize(m))})</Button>)}</div>;
 }
 
 function ModelManager() {
