@@ -106,6 +106,8 @@ export class PictureStore {
   private media = new Map<string, Promise<OpenMedia | null>>();
   private images = new Map<string, Promise<Picture | null>>();
   private cursors = new Map<string, Cursor>();
+  /** Readers that were replaced but may still be reading, with their files. */
+  private leaving = new Map<Promise<void>, string>();
 
   constructor(
     private readonly find: (id: string) => MediaAsset | undefined,
@@ -122,8 +124,9 @@ export class PictureStore {
     if (!asset.hasVideo) return null;
     const locator = this.useProxies() && asset.proxyLocator ? asset.proxyLocator : asset.locator;
     if (!this.media.has(locator)) this.media.set(locator, this.openMedia(locator));
-    const m = await this.media.get(locator)!;
-    if (!m) return null;
+    const opening = this.media.get(locator)!, m = await opening;
+    // The project may have been closed, or the file replaced, while it was opening.
+    if (!m || this.media.get(locator) !== opening) return null;
     const key = `${consumer}|${locator}`;
     let cur = this.cursors.get(key);
     if (!cur) {
@@ -136,9 +139,14 @@ export class PictureStore {
   private evict() {
     while (this.cursors.size >= this.maxCursors) {
       const [k, c] = [...this.cursors].reduce((a, b) => (a[1].lastUsed <= b[1].lastUsed ? a : b));
-      this.cursors.delete(k);
-      void c.dispose();
+      this.retire(k, c);
     }
+  }
+
+  private retire(key: string, c: Cursor) {
+    this.cursors.delete(key);
+    const done: Promise<void> = c.dispose().finally(() => this.leaving.delete(done));
+    this.leaving.set(done, key);
   }
 
   private async openMedia(locator: string): Promise<OpenMedia | null> {
@@ -172,8 +180,12 @@ export class PictureStore {
 
   /** Forgets a locator after relinking or proxy changes. */
   async invalidate(locator?: string) {
-    for (const [k, c] of this.cursors) if (!locator || k.endsWith(`|${locator}`)) { this.cursors.delete(k); await c.dispose(); }
-    for (const [k, m] of this.media) if (!locator || k === locator) { this.media.delete(k); (await m)?.input.dispose(); }
+    // Forget the files first so no new reader can start, let the running ones finish, and only then close the files.
+    const files = [...this.media].filter(([k]) => !locator || k === locator), mine = (k: string) => !locator || k.endsWith(`|${locator}`);
+    for (const [k] of files) this.media.delete(k);
+    for (const [k, c] of [...this.cursors]) if (mine(k)) this.retire(k, c);
+    await Promise.all([...this.leaving].filter(([, k]) => mine(k)).map(([p]) => p));
+    for (const [, m] of files) (await m)?.input.dispose();
     for (const [k, i] of this.images) if (!locator || k === locator) { this.images.delete(k); ((await i)?.source as ImageBitmap | undefined)?.close(); }
   }
   dispose() { return this.invalidate(); }

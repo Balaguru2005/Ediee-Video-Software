@@ -24,7 +24,11 @@ for (const [container, codec, video, audio] of [['webm', 'vp9', 'vp9', 'opus'], 
     await importMedia(page, 'clip.webm');
     await addToTimeline(page, 'clip.webm');
     await page.getByLabel('Speed value').fill('4'); await page.keyboard.press('Enter');
-    const f = await exportVideo(page, async (p) => { await p.getByLabel('Resolution').selectOption('480'); await p.getByLabel('Format').selectOption(container); await p.getByLabel('Codec').selectOption(codec); });
+    const f = await exportVideo(page, async (p) => { await p.getByLabel('Resolution').selectOption('480'); await p.getByLabel('Format').selectOption(container); await p.getByLabel('Codec').selectOption(codec);
+      // Some machines, such as the build servers, have no H.265 encoder. The app must then say so and not offer the export.
+      const go = p.getByRole('button', { name: 'Choose location and export' }), no = p.getByText('This device cannot encode');
+      await expect(go.and(p.locator(':enabled')).or(no)).toBeVisible();
+      if (codec === 'h265' && await no.isVisible()) { await expect(go).toBeDisabled(); test.skip(true, 'No H.265 encoder on this machine'); } });
     const r = await inspect(page, f.path, [0.2, 0.8]);
     expect(r).toMatchObject({ height: 480, video, audio });
     expect(r.duration).toBeCloseTo(1, 1);
