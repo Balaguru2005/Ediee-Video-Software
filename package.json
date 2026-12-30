@@ -1,0 +1,47 @@
+{
+  "name": "open-video-editor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev:web",
+    "dev:web": "npm run dev -w @ove/web",
+    "build:web": "npm run build -w @ove/web",
+    "build:desktop-ui": "npm run build -w @ove/desktop",
+    "dev:desktop": "node scripts/with-tools.mjs npm run tauri -w @ove/desktop -- dev",
+    "build:desktop": "node scripts/with-tools.mjs npm run tauri -w @ove/desktop -- build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint packages apps tests",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:ai": "playwright test -c playwright.ai.config.ts",
+    "test:production": "playwright test -c playwright.production.config.ts",
+    "test:rust": "node scripts/with-tools.mjs cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@playwright/test": "^1.66.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "^31.3.0",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "glob": "^15.0.19"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "@ove/platform-adapters",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "exports": {
+    "./web": "./src/web.ts",
+    "./desktop": "./src/desktop.ts"
+  },
+  "dependencies": {
+    "@ove/shared-types": "*",
+    "@ove/project-engine": "*",
+    "@ove/media-engine": "*",
+    "idb": "^8.0.4",
+    "@tauri-apps/api": "^2.13.0"
+  }
+}

@@ -1,0 +1,89 @@
+{
+ "onnx-community/whisper-tiny": {
+  "revision": "ff4177021cc41f7db950912b73ea4fdf7d01d8e7",
+  "files": [
+   ["config.json", 2243, null],
+   ["generation_config.json", 3772, null],
+   ["onnx/decoder_model_merged_quantized.onnx", 30719241, "25e807a962b6349356d0ea5d0dfe530b7e5bf0e2a484aeca0359d03143faddd3"],
+   ["onnx/encoder_model_quantized.onnx", 10124990, "2af4a414ca47aa30f61246017e5fe82b0a8d229281d1255ba666a2a7f6b84d19"],
+   ["preprocessor_config.json", 339, null],
+   ["tokenizer.json", 2480466, null],
+   ["tokenizer_config.json", 282683, null]
+  ]
+ },
+ "onnx-community/whisper-base": {
+  "revision": "27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c",
+  "files": [
+   ["config.json", 2243, null],
+   ["generation_config.json", 3832, null],
+   ["onnx/decoder_model_merged_quantized.onnx", 53693315, "fa3ef9902734ce5ae6f9ef2bdb2ba9a6c4b5785b09f4f420ce036573dc9d090b"],
+   ["onnx/encoder_model_quantized.onnx", 23201314, "5862993336bf33acd23736071aae2b32261d3b1b2f37780194460d4ef974dd46"],
+   ["preprocessor_config.json", 339, null],
+   ["tokenizer.json", 2480466, null],
+   ["tokenizer_config.json", 282682, null]
+  ]
+ },
+ "onnx-community/whisper-small": {
+  "revision": "36050c46d777d46dc4b5f43f6d90574fc38f8732",
+  "files": [
+   ["config.json", 2227, null],
+   ["generation_config.json", 3893, null],
+   ["onnx/decoder_model_merged_quantized.onnx", 156750845, "ec07c3cbb64172c39791e26ee870a65ac22b458c36722bfe2776b3dbf741e0c9"],
+   ["onnx/encoder_model_quantized.onnx", 92326160, "a43a83f3c5361cd591cfa7c36f14b43cf7cb22f47a415cc14a8d557be800fa92"],
+   ["preprocessor_config.json", 339, null],
+   ["tokenizer.json", 2480466, null],
+   ["tokenizer_config.json", 282683, null]
+  ]
+ },
+ "Sathasivam16/whisper-tamil-small-ONNX": {
+  "revision": "8fe25ba715caa3d7962ffaec58cad0020d81e0f5",
+  "files": [
+   ["config.json", 1354, null],
+   ["generation_config.json", 3893, null],
+   ["onnx/decoder_model_merged_quantized.onnx", 195141611, "896a711938ce7bc0f641c890455fb7770e61e9561909ceeaf09d62da1e3a1590"],
+   ["onnx/encoder_model_quantized.onnx", 98090428, "56827b643e662db96077fe56c1ceb0364ec5008f719ec0746805d9761c44123f"],
+   ["preprocessor_config.json", 353, null],
+   ["tokenizer.json", 3653235, null],
+   ["tokenizer_config.json", 21507, null]
+  ]
+ },
+ "Xenova/modnet": {
+  "revision": "fa2fa546052fba4c08921230a26cc69a333fca12",
+  "files": [
+   ["config.json", 83, null],
+   ["onnx/model_fp16.onnx", 12984781, "25f165da9bfd30830a575f1f0490f1acd995975cb349bc02f3d79332e1fe5cf6"],
+   ["preprocessor_config.json", 365, null]
+  ]
+ },
+ "Xenova/yolos-tiny": {
+  "revision": "4c9a10a995f309a4183e74e0f5e9963418e7462d",
+  "files": [
+   ["config.json", 4145, null],
+   ["onnx/model_quantized.onnx", 9661148, "82b5c1de8aaaffd763c67d67b09b742a1c53628acfee3077af3fa59233e86b6b"],
+   ["preprocessor_config.json", 457, null]
+  ]
+ },
+ "onnx-community/Kokoro-82M-v1.0-ONNX": {
+  "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+  "files": [
+   ["config.json", 44, null],
+   ["onnx/model_quantized.onnx", 92361116, "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478"],
+   ["tokenizer.json", 3497, null],
+   ["tokenizer_config.json", 113, null],
+   ["voices/af_bella.bin", 522240, "f69d836209b78eb8c66e75e3cda491e26ea838a3674257e9d4e5703cbaf55c8b"],
+   ["voices/af_heart.bin", 522240, "d583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b"],
+   ["voices/am_fenrir.bin", 522240, "c27989f741f7ee34d273a39d8a595cc0837d35f5ced9a29b7cc162614616df43"],
+   ["voices/am_michael.bin", 522240, "1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1"],
+   ["voices/bf_emma.bin", 522240, "669fe0647f9dd04fcab92f1439a40eeb4c8b4ab1f82e4996fe3d918ce4a63b73"],
+   ["voices/bm_george.bin", 522240, "c4b235a4c1f2cd3b939fed08b899ce9385638b763f7b73a59616c4fc9bd6c9bc"]
+  ]
+ },
+ "Xenova/swin2SR-lightweight-x2-64": {
+  "revision": "92a21aca5713f20faf9a87590cdfbdce2e34112c",
+  "files": [
+   ["config.json", 801, null],
+   ["onnx/model_quantized.onnx", 7082844, "8be384ae3a1483833996886278022f94d332813e8d08f03a1e315ea4a412b3c2"],
+   ["preprocessor_config.json", 152, null]
+  ]
+ }
+}

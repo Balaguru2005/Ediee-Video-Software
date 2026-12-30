@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.tools/
+target/
+gen/
+test-results/
+test-results-production/
+playwright-report/
+*.log
+test-results-fixtures/
+test-results-ai/
