@@ -81,7 +81,10 @@ export class Session {
     }
     if (!s.playing) { this.ease = 1; this.pace = { shown: 0, passed: 0, last: -1 }; }
     const d = this.drawn, scale = Math.min(s.previewScale, Math.max(0.2, s.previewScale * this.ease));
-    if (this.busy || (!this.dirty && d && d.p === p && d.frame === frame && d.scale === scale)) return;
+    if (this.busy) return;
+    const current = !this.dirty && !!d && d.p === p && d.frame === frame && d.scale === scale;
+    this.settled(current);
+    if (current) return;
     if (s.playing) this.keepPace(frame, fpsValue(p.settings.fps));
     this.busy = true;
     this.dirty = false;
@@ -90,6 +93,9 @@ export class Session {
       .then(() => { this.lastError = ''; }, (e) => { const t = errorText(e); if (t !== this.lastError && !this.closed) toast(`Preview: ${t}`, 'error'); this.lastError = t; console.error(e); })
       .finally(() => { this.busy = false; this.drawn = { p, frame, scale }; this.canvas.dataset.frame = String(frame); });
   };
+
+  /** Marks on the canvas whether it shows the latest edit, so tests can wait for it instead of guessing. */
+  private settled(yes: boolean) { const v = String(yes); if (this.canvas.dataset.settled !== v) this.canvas.dataset.settled = v; }
 
   /** Sound sets the pace, so a slow device skips pictures. If over a third are skipped for a second, draw smaller ones. */
   private keepPace(frame: number, fps: number) {

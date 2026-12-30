@@ -27,12 +27,17 @@ export async function importMedia(page: Page, ...names: string[]) {
 export const addToTimeline = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).dblclick();
 export const clips = (page: Page) => page.getByTestId('clip');
 
-/** Waits until the preview shows this frame. */
+/** Moves to a frame and waits until the preview shows it with every edit made so far. */
 export async function seek(page: Page, frame: number) {
   await page.keyboard.press('Home');
   for (let i = 0; i < Math.floor(frame / 10); i++) await page.keyboard.press('Shift+ArrowRight');
   for (let i = 0; i < frame % 10; i++) await page.keyboard.press('ArrowRight');
-  await expect(page.getByTestId('preview-canvas')).toHaveAttribute('data-frame', String(frame));
+  const c = page.getByTestId('preview-canvas');
+  // The frame number alone is not enough: the same frame may still show the picture from before an edit.
+  // The app looks for changes once per animation frame, so after two of them the mark is up to date.
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await expect(c).toHaveAttribute('data-settled', 'true');
+  await expect(c).toHaveAttribute('data-frame', String(frame));
 }
 /** Average colour of a small area of the preview at fractional coordinates. */
 export const pixel = (page: Page, x: number, y: number) => page.getByTestId('preview-canvas').evaluate((c: HTMLCanvasElement, [x, y]) => {
